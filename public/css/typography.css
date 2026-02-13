@@ -1,0 +1,684 @@
+/* ========================================
+   SMARTDOCS - TYPOGRAPHY SYSTEM
+   Professional Vietnamese Font System
+   Font: Be Vietnam Pro (Google Fonts)
+   ======================================== */
+
+/* ========================================
+   GOOGLE FONT IMPORT
+   ======================================== */
+
+/* Be Vietnam Pro - Optimized weights for Vietnamese */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+/* ========================================
+   CSS VARIABLES - TYPOGRAPHY
+   ======================================== */
+
+:root {
+    /* Font Families */
+    --font-primary:
+        "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+    --font-logo: "Outfit", sans-serif; /* Riêng cho logo - KHÔNG đổi */
+
+    /* Font Weights */
+    --weight-thin: 100;
+    --weight-extralight: 200;
+    --weight-light: 300;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+    --weight-black: 900;
+
+    /* Font Sizes - Responsive Typography */
+    --fs-xs: 0.75rem; /* 12px */
+    --fs-sm: 0.875rem; /* 14px */
+    --fs-base: 1rem; /* 16px */
+    --fs-lg: 1.125rem; /* 18px */
+    --fs-xl: 1.25rem; /* 20px */
+    --fs-2xl: 1.5rem; /* 24px */
+    --fs-3xl: 1.875rem; /* 30px */
+    --fs-4xl: 2.25rem; /* 36px */
+    --fs-5xl: 3rem; /* 48px */
+    --fs-6xl: 3.75rem; /* 60px */
+
+    /* Line Heights */
+    --lh-tight: 1.2; /* Headings */
+    --lh-snug: 1.375; /* Subheadings */
+    --lh-normal: 1.5; /* Short text */
+    --lh-relaxed: 1.6; /* Body text - Dễ đọc */
+    --lh-loose: 1.8; /* Long form content */
+
+    /* Letter Spacing */
+    --ls-tighter: -0.05em; /* Headings - Sang trọng */
+    --ls-tight: -0.025em; /* Subheadings */
+    --ls-normal: 0; /* Body text */
+    --ls-wide: 0.025em; /* Buttons */
+    --ls-wider: 0.05em; /* All caps text */
+}
+
+/* ========================================
+   GLOBAL FONT SETTINGS
+   ======================================== */
+
+* {
+    /* Font smoothing for sharp, clear text */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   BASE TYPOGRAPHY - BE VIETNAM PRO
+   ======================================== */
+
+body {
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-relaxed); /* 1.6 - Dễ đọc cho sinh viên */
+    letter-spacing: var(--ls-normal);
+    color: var(--text-dark, #162326);
+}
+
+/* ========================================
+   HEADINGS - CỰC ĐẬM & SANG TRỌNG
+   ======================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-extrabold); /* 800 - Cực đậm */
+    line-height: var(--lh-tight); /* 1.2 - Chặt chẽ */
+    letter-spacing: var(--ls-tighter); /* -0.05em - Thu hẹp để sang */
+    color: var(--text-dark, #162326);
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+}
+
+h1,
+.h1 {
+    font-size: var(--fs-5xl); /* 48px */
+    font-weight: var(--weight-black); /* 900 - Đậm nhất */
+    letter-spacing: -0.06em; /* Thu hẹp nhiều hơn */
+    line-height: 1.1;
+}
+
+h2,
+.h2 {
+    font-size: var(--fs-4xl); /* 36px */
+    font-weight: var(--weight-extrabold); /* 800 */
+    letter-spacing: var(--ls-tighter);
+}
+
+h3,
+.h3 {
+    font-size: var(--fs-3xl); /* 30px */
+    font-weight: var(--weight-extrabold); /* 800 */
+    letter-spacing: var(--ls-tighter);
+}
+
+h4,
+.h4 {
+    font-size: var(--fs-2xl); /* 24px */
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-tight);
+}
+
+h5,
+.h5 {
+    font-size: var(--fs-xl); /* 20px */
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-tight);
+}
+
+h6,
+.h6 {
+    font-size: var(--fs-lg); /* 18px */
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-tight);
+}
+
+/* ========================================
+   PARAGRAPH & TEXT ELEMENTS
+   ======================================== */
+
+p {
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-relaxed); /* 1.6 - Dễ đọc */
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+/* Lead text - Intro paragraphs */
+.lead {
+    font-family: var(--font-primary);
+    font-size: var(--fs-lg); /* 18px */
+    font-weight: var(--weight-medium); /* 500 */
+    line-height: var(--lh-relaxed);
+    letter-spacing: var(--ls-normal);
+}
+
+/* Small text */
+small,
+.small {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm); /* 14px */
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-normal);
+}
+
+/* Strong/Bold text */
+strong,
+b {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-bold); /* 700 */
+}
+
+/* Emphasis */
+em,
+i {
+    font-family: var(--font-primary);
+    font-style: italic;
+}
+
+/* Links */
+a {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-medium); /* 500 */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    font-weight: var(--weight-semibold); /* 600 - Đậm hơn khi hover */
+}
+
+/* ========================================
+   BUTTONS - ĐẬM & NÉT
+   ======================================== */
+
+button,
+.btn,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: var(--weight-semibold); /* 600 - Đậm và nét */
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-wide); /* 0.025em - Rộng một chút */
+    text-transform: none; /* Không uppercase */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Button sizes */
+.btn-lg {
+    font-size: var(--fs-lg);
+    font-weight: var(--weight-bold); /* 700 - Đậm hơn cho button lớn */
+    letter-spacing: var(--ls-wide);
+}
+
+.btn-sm {
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-semibold); /* 600 */
+}
+
+/* ========================================
+   BADGES & LABELS - ĐẬM & NÉT
+   ======================================== */
+
+.badge,
+.label,
+.tag {
+    font-family: var(--font-primary);
+    font-size: var(--fs-xs); /* 12px */
+    font-weight: var(--weight-semibold); /* 600 */
+    line-height: 1;
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+}
+
+/* ========================================
+   FORM INPUTS
+   ======================================== */
+
+input,
+textarea,
+select,
+.form-control,
+.form-select {
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: var(--weight-regular); /* 400 */
+    line-height: var(--lh-normal);
+    letter-spacing: var(--ls-normal);
+}
+
+/* Input labels */
+label,
+.form-label {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-semibold); /* 600 */
+    letter-spacing: var(--ls-normal);
+    margin-bottom: 0.5rem;
+}
+
+/* Placeholder text */
+::placeholder {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-regular);
+    opacity: 0.6;
+}
+
+/* ========================================
+   CARDS & CONTAINERS
+   ======================================== */
+
+.card,
+.doc-card {
+    font-family: var(--font-primary);
+}
+
+.card-title,
+.doc-title {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-tight);
+    line-height: var(--lh-snug);
+}
+
+.card-text,
+.card-body p {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-relaxed); /* 1.6 */
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.nav-link,
+.navbar-nav .nav-link {
+    font-family: var(--font-primary);
+    font-size: var(--fs-base);
+    font-weight: var(--weight-semibold); /* 600 */
+    letter-spacing: var(--ls-normal);
+    line-height: var(--lh-normal);
+}
+
+.nav-link:hover {
+    font-weight: var(--weight-bold); /* 700 */
+}
+
+/* Dropdown menu items */
+.dropdown-item {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-medium); /* 500 */
+    line-height: var(--lh-normal);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.footer {
+    font-family: var(--font-primary);
+}
+
+.footer h4,
+.footer h5,
+.footer h6 {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-tight);
+}
+
+.footer-links a {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-medium); /* 500 */
+}
+
+/* ========================================
+   LOGO EXCEPTION - GIỮ NGUYÊN FONT OUTFIT
+   ======================================== */
+
+/* Logo KHÔNG sử dụng Be Vietnam Pro */
+.navbar-brand,
+.brand-logo,
+.logo,
+.brand-logo-dark,
+.brand-logo-gradient,
+.logo-smart,
+.logo-docs {
+    font-family: var(--font-logo) !important; /* Outfit - KHÔNG ĐỔI */
+    /* Các thuộc tính khác giữ nguyên */
+}
+
+/* ========================================
+   SPECIAL TEXT CLASSES
+   ======================================== */
+
+/* Display text - Extra large headings */
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-black); /* 900 */
+    letter-spacing: -0.07em; /* Thu hẹp nhiều */
+    line-height: 1.1;
+}
+
+/* Hero title */
+.hero-title {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-black); /* 900 */
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+
+/* Hero subtitle */
+.hero-subtitle {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-regular); /* 400 */
+    line-height: var(--lh-relaxed); /* 1.6 */
+    letter-spacing: var(--ls-normal);
+}
+
+/* Section headers */
+.section-header h2 {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-extrabold); /* 800 */
+    letter-spacing: var(--ls-tighter);
+}
+
+.section-header p {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-relaxed);
+}
+
+/* ========================================
+   DOCUMENT/PRODUCT CARDS
+   ======================================== */
+
+.doc-author {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-medium); /* 500 */
+    line-height: var(--lh-normal);
+}
+
+.doc-stats {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-semibold); /* 600 */
+}
+
+.doc-price {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-extrabold); /* 800 */
+    letter-spacing: var(--ls-tight);
+}
+
+/* ========================================
+   ALERTS & NOTIFICATIONS
+   ======================================== */
+
+.alert {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-medium); /* 500 */
+    line-height: var(--lh-normal);
+}
+
+.alert strong {
+    font-weight: var(--weight-bold); /* 700 */
+}
+
+/* ========================================
+   BREADCRUMBS
+   ======================================== */
+
+.breadcrumb {
+    font-family: var(--font-primary);
+    font-size: var(--fs-sm);
+    font-weight: var(--weight-medium); /* 500 */
+}
+
+.breadcrumb-item.active {
+    font-weight: var(--weight-semibold); /* 600 */
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+table,
+.table {
+    font-family: var(--font-primary);
+}
+
+thead th,
+.table thead th {
+    font-weight: var(--weight-bold); /* 700 */
+    letter-spacing: var(--ls-normal);
+}
+
+tbody td,
+.table tbody td {
+    font-weight: var(--weight-regular);
+    line-height: var(--lh-relaxed);
+}
+
+/* ========================================
+   LISTS
+   ======================================== */
+
+ul,
+ol {
+    font-family: var(--font-primary);
+    line-height: var(--lh-relaxed); /* 1.6 */
+}
+
+li {
+    font-family: var(--font-primary);
+    font-weight: var(--weight-regular);
+    margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   BLOCKQUOTES
+   ======================================== */
+
+blockquote,
+.blockquote {
+    font-family: var(--font-primary);
+    font-size: var(--fs-lg);
+    font-weight: var(--weight-medium); /* 500 */
+    line-height: var(--lh-loose); /* 1.8 */
+    font-style: italic;
+}
+
+/* ========================================
+   CODE & PRE
+   ======================================== */
+
+code {
+    font-family: "Fira Code", "Courier New", monospace; /* Riêng cho code */
+    font-size: 0.9em;
+}
+
+pre {
+    font-family: "Fira Code", "Courier New", monospace;
+    line-height: var(--lh-relaxed);
+}
+
+/* ========================================
+   RESPONSIVE TYPOGRAPHY
+   ======================================== */
+
+/* Tablet & Mobile */
+@media (max-width: 991px) {
+    :root {
+        --fs-5xl: 2.5rem; /* 40px */
+        --fs-4xl: 2rem; /* 32px */
+        --fs-3xl: 1.75rem; /* 28px */
+    }
+
+    h1,
+    .h1 {
+        font-size: var(--fs-4xl);
+    }
+
+    h2,
+    .h2 {
+        font-size: var(--fs-3xl);
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    :root {
+        --fs-5xl: 2rem; /* 32px */
+        --fs-4xl: 1.75rem; /* 28px */
+        --fs-3xl: 1.5rem; /* 24px */
+        --fs-base: 0.9375rem; /* 15px - Dễ đọc hơn trên mobile */
+    }
+
+    body {
+        line-height: var(--lh-loose); /* 1.8 - Rộng hơn cho mobile */
+    }
+
+    h1,
+    .h1 {
+        font-size: var(--fs-3xl);
+        letter-spacing: -0.04em; /* Giảm thu hẹp trên mobile */
+    }
+
+    h2,
+    .h2 {
+        font-size: var(--fs-2xl);
+    }
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/* Font weights */
+.fw-thin {
+    font-weight: var(--weight-thin);
+}
+.fw-extralight {
+    font-weight: var(--weight-extralight);
+}
+.fw-light {
+    font-weight: var(--weight-light);
+}
+.fw-regular {
+    font-weight: var(--weight-regular);
+}
+.fw-medium {
+    font-weight: var(--weight-medium);
+}
+.fw-semibold {
+    font-weight: var(--weight-semibold);
+}
+.fw-bold {
+    font-weight: var(--weight-bold);
+}
+.fw-extrabold {
+    font-weight: var(--weight-extrabold);
+}
+.fw-black {
+    font-weight: var(--weight-black);
+}
+
+/* Line heights */
+.lh-tight {
+    line-height: var(--lh-tight);
+}
+.lh-snug {
+    line-height: var(--lh-snug);
+}
+.lh-normal {
+    line-height: var(--lh-normal);
+}
+.lh-relaxed {
+    line-height: var(--lh-relaxed);
+}
+.lh-loose {
+    line-height: var(--lh-loose);
+}
+
+/* Letter spacing */
+.ls-tighter {
+    letter-spacing: var(--ls-tighter);
+}
+.ls-tight {
+    letter-spacing: var(--ls-tight);
+}
+.ls-normal {
+    letter-spacing: var(--ls-normal);
+}
+.ls-wide {
+    letter-spacing: var(--ls-wide);
+}
+.ls-wider {
+    letter-spacing: var(--ls-wider);
+}
+
+/* ========================================
+   PRINT STYLES
+   ======================================== */
+
+@media print {
+    * {
+        font-family: var(--font-primary) !important;
+    }
+
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+
+    h1 {
+        font-size: 24pt;
+    }
+    h2 {
+        font-size: 20pt;
+    }
+    h3 {
+        font-size: 18pt;
+    }
+    h4 {
+        font-size: 16pt;
+    }
+    h5 {
+        font-size: 14pt;
+    }
+    h6 {
+        font-size: 12pt;
+    }
+}

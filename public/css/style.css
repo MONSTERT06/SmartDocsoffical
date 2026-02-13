@@ -1,0 +1,1007 @@
+/* ========================================
+   SMART-DOCS - BRAND IDENTITY CSS
+   Color Palette & Typography System
+   ======================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Lexend:wght@300;400;500;600;700;800;900&display=swap");
+
+/* ========================================
+   COLOR PALETTE - ROOT VARIABLES
+   ======================================== */
+
+:root {
+    /* Brand Colors - Strict Palette */
+    --yale-blue: #145d91;
+    --jonquil: #ecc815;
+    --dark-jungle-green: #162326;
+    --carolina-blue: #56a6dd;
+    --aero: #77b4e4;
+
+    /* Functional Aliases */
+    --primary-bg: #145d91; /* Yale Blue for backgrounds */
+    --primary-accent: #ecc815; /* Jonquil for accents */
+    --text-dark: #162326; /* Dark text on white */
+    --text-light: #ffffff; /* White text on dark */
+    --border-color: #56a6dd; /* Carolina Blue for borders */
+    --shadow-color: #77b4e4; /* Aero for shadows */
+
+    /* Typography */
+    --font-primary: "Outfit", sans-serif;
+    --font-secondary: "Lexend", sans-serif;
+
+    /* Logo Typography */
+    --logo-weight: 900; /* Extrabold */
+    --logo-spacing: -2px; /* Tight spacing */
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+
+    /* Shadows with Aero color */
+    --shadow-sm: 0 2px 8px rgba(119, 180, 228, 0.15);
+    --shadow-md: 0 4px 16px rgba(119, 180, 228, 0.2);
+    --shadow-lg: 0 8px 32px rgba(119, 180, 228, 0.25);
+    --shadow-xl: 0 16px 48px rgba(119, 180, 228, 0.3);
+}
+
+/* ========================================
+   GLOBAL RESET & BASE STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: #ffffff;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-dark);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ========================================
+   LOGO DESIGN - CRITICAL
+   ======================================== */
+
+.brand-logo {
+    font-family: var(--font-primary);
+    font-weight: var(--logo-weight);
+    font-size: 1.75rem;
+    letter-spacing: var(--logo-spacing);
+    text-transform: lowercase;
+    color: var(--jonquil);
+    display: inline-block;
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+.brand-logo:hover {
+    transform: scale(1.02);
+    letter-spacing: -1px;
+}
+
+/* Alternative logo for light backgrounds */
+.brand-logo-dark {
+    font-family: var(--font-primary);
+    font-weight: var(--logo-weight);
+    font-size: 1.75rem;
+    letter-spacing: var(--logo-spacing);
+    text-transform: lowercase;
+    color: var(--yale-blue);
+    display: inline-block;
+    line-height: 1;
+}
+
+/* Logo with gradient effect */
+.brand-logo-gradient {
+    font-family: var(--font-primary);
+    font-weight: var(--logo-weight);
+    font-size: 2rem;
+    letter-spacing: var(--logo-spacing);
+    text-transform: lowercase;
+    background: linear-gradient(135deg, var(--jonquil) 0%, #f4d35e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+    line-height: 1;
+}
+
+/* ========================================
+   NAVBAR - YALE BLUE BACKGROUND
+   ======================================== */
+
+.navbar {
+    background: var(--yale-blue) !important;
+    box-shadow: var(--shadow-md);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--carolina-blue);
+}
+
+.navbar-brand {
+    padding: 0;
+    margin: 0;
+}
+
+.nav-link {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-light) !important;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem !important;
+}
+
+.nav-link:hover {
+    color: var(--jonquil) !important;
+    transform: translateY(-2px);
+}
+
+.nav-link.active {
+    color: var(--jonquil) !important;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: var(--jonquil);
+    border-radius: 2px;
+}
+
+/* Navbar on scroll effect */
+.navbar.scrolled {
+    padding: 0.5rem 0;
+    box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   BUTTONS - JONQUIL PRIMARY
+   ======================================== */
+
+.btn-primary {
+    background: var(--jonquil) !important;
+    border: none !important;
+    color: var(--dark-jungle-green) !important;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-sm);
+    text-transform: none;
+}
+
+.btn-primary:hover {
+    background: #f4d35e !important;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-dark) !important;
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+/* Secondary button - Yale Blue */
+.btn-secondary {
+    background: transparent !important;
+    border: 2px solid var(--jonquil) !important;
+    color: var(--jonquil) !important;
+    font-family: var(--font-primary);
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: var(--jonquil) !important;
+    color: var(--dark-jungle-green) !important;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Outline button for light backgrounds */
+.btn-outline-primary {
+    background: transparent !important;
+    border: 2px solid var(--yale-blue) !important;
+    color: var(--yale-blue) !important;
+    font-weight: 700;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+}
+
+.btn-outline-primary:hover {
+    background: var(--yale-blue) !important;
+    color: var(--text-light) !important;
+    transform: translateY(-3px);
+}
+
+/* ========================================
+   HERO SECTION - YALE BLUE BACKGROUND
+   ======================================== */
+
+.hero-section {
+    background: var(--yale-blue);
+    color: var(--text-light);
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero pattern overlay */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(
+            circle at 20% 50%,
+            rgba(236, 200, 21, 0.1) 0%,
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(86, 166, 221, 0.15) 0%,
+            transparent 50%
+        );
+    pointer-events: none;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-family: var(--font-primary);
+    font-weight: 900;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+}
+
+.hero-title .text-accent {
+    color: var(--jonquil);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* Hero badge */
+.hero-badge {
+    display: inline-block;
+    background: rgba(236, 200, 21, 0.2);
+    backdrop-filter: blur(10px);
+    color: var(--jonquil);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(236, 200, 21, 0.3);
+}
+
+/* Hero search bar */
+.search-bar-hero {
+    background: white;
+    border-radius: 50px;
+    padding: 8px;
+    max-width: 650px;
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--carolina-blue);
+}
+
+.search-bar-hero .form-control {
+    border: none;
+    font-size: 1.05rem;
+    padding: 14px 24px;
+    font-family: var(--font-primary);
+    color: var(--text-dark);
+}
+
+.search-bar-hero .form-control:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.search-bar-hero .btn-primary {
+    padding: 14px 32px;
+    margin: 0;
+}
+
+/* Hero stats */
+.hero-stats {
+    margin-top: 3rem;
+}
+
+.hero-stats .col-4 {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-stats .col-4:last-child {
+    border-right: none;
+}
+
+.hero-stats h3 {
+    font-family: var(--font-secondary);
+    font-weight: 900;
+    font-size: 2.5rem;
+    color: var(--jonquil);
+    margin-bottom: 0.25rem;
+}
+
+.hero-stats p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin: 0;
+}
+
+/* ========================================
+   DOCUMENT CARDS - MODERN DESIGN
+   ======================================== */
+
+.doc-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(86, 166, 221, 0.2);
+}
+
+.doc-card:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--carolina-blue);
+}
+
+.doc-card-image {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--yale-blue), var(--carolina-blue));
+}
+
+.doc-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+}
+
+.doc-card:hover .doc-card-image img {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* Badge on card */
+.badge-type {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--jonquil);
+    color: var(--text-dark);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    z-index: 10;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-sm);
+}
+
+.badge-hot {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #ef4444;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    z-index: 10;
+}
+
+/* Card overlay on hover */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        to top,
+        rgba(20, 93, 145, 0.95),
+        rgba(20, 93, 145, 0.3)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.doc-card:hover .card-overlay {
+    opacity: 1;
+}
+
+.card-overlay .btn {
+    transform: translateY(20px);
+    transition: all 0.4s ease;
+}
+
+.doc-card:hover .card-overlay .btn {
+    transform: translateY(0);
+}
+
+/* Card body */
+.doc-card-body {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.doc-title {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    color: var(--text-dark);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.doc-title a {
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+
+.doc-title a:hover {
+    color: var(--yale-blue);
+}
+
+.doc-author {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.doc-author i {
+    color: var(--carolina-blue);
+    margin-right: 6px;
+}
+
+/* Card stats */
+.doc-stats {
+    display: flex;
+    gap: 16px;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.doc-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.doc-stats i {
+    color: var(--carolina-blue);
+}
+
+.doc-stats .fa-star {
+    color: var(--jonquil);
+}
+
+/* Price */
+.doc-price {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--yale-blue);
+    margin-top: auto;
+}
+
+/* Add to cart button in card */
+.doc-card-body .btn-primary {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   CATEGORY CARDS
+   ======================================== */
+
+.category-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s ease;
+    display: block;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(86, 166, 221, 0.2);
+}
+
+.category-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(236, 200, 21, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.category-card:hover::before {
+    opacity: 1;
+    animation: shimmer 1s ease;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) rotate(45deg);
+    }
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--carolina-blue);
+}
+
+.category-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2.5rem;
+    color: white;
+    background: linear-gradient(135deg, var(--yale-blue), var(--carolina-blue));
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.category-card h5 {
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.category-card p {
+    color: #6b7280;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+}
+
+.category-arrow {
+    font-size: 1.5rem;
+    color: var(--jonquil);
+    font-weight: 700;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .category-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ========================================
+   FEATURES SECTION
+   ======================================== */
+
+.features-section {
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+}
+
+.feature-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+    text-align: center;
+    border: 2px solid rgba(86, 166, 221, 0.2);
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--carolina-blue);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, var(--yale-blue), var(--carolina-blue));
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.feature-card h5 {
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-dark);
+}
+
+.feature-card p {
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ========================================
+   SECTION HEADERS
+   ======================================== */
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-family: var(--font-primary);
+    font-weight: 900;
+    font-size: 2.75rem;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.section-header p {
+    font-size: 1.15rem;
+    color: #6b7280;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.section-badge {
+    display: inline-block;
+    background: rgba(20, 93, 145, 0.1);
+    color: var(--yale-blue);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    border: 1px solid rgba(20, 93, 145, 0.2);
+}
+
+/* ========================================
+   FOOTER - YALE BLUE BACKGROUND
+   ======================================== */
+
+.footer {
+    background: var(--yale-blue);
+    color: var(--text-light);
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    border-top: 3px solid var(--carolina-blue);
+}
+
+.footer h4,
+.footer h5,
+.footer h6 {
+    color: var(--text-light);
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--jonquil);
+    padding-left: 5px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-links a {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.social-links a:hover {
+    background: var(--jonquil);
+    color: var(--text-dark);
+    transform: translateY(-3px);
+    border-color: var(--jonquil);
+}
+
+/* ========================================
+   CART BADGE
+   ======================================== */
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--jonquil);
+    color: var(--text-dark);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ========================================
+   BACK TO TOP BUTTON
+   ======================================== */
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 55px;
+    height: 55px;
+    background: var(--jonquil);
+    color: var(--text-dark);
+    border: none;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    z-index: 999;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.back-to-top:hover {
+    background: var(--yale-blue);
+    color: var(--jonquil);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.back-to-top.show {
+    display: flex;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 991px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-section {
+        padding: 80px 0 60px;
+    }
+
+    .section-header h2 {
+        font-size: 2.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.05rem;
+    }
+
+    .search-bar-hero {
+        max-width: 100%;
+    }
+
+    .section-header h2 {
+        font-size: 1.85rem;
+    }
+
+    .brand-logo,
+    .brand-logo-dark {
+        font-size: 1.5rem;
+    }
+
+    .doc-card-image {
+        height: 220px;
+    }
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.animate-fadeIn {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.text-yale-blue {
+    color: var(--yale-blue) !important;
+}
+
+.text-jonquil {
+    color: var(--jonquil) !important;
+}
+
+.bg-yale-blue {
+    background: var(--yale-blue) !important;
+}
+
+.bg-jonquil {
+    background: var(--jonquil) !important;
+}
+
+.border-carolina-blue {
+    border-color: var(--carolina-blue) !important;
+}
+
+.shadow-aero {
+    box-shadow: var(--shadow-md) !important;
+}
