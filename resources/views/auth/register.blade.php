@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
+    <form id="registerForm">
         @csrf
 
         <!-- Name -->
@@ -50,3 +50,52 @@
         </div>
     </form>
 </x-guest-layout>
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+        // 1. Chặn hành động tự động load lại trang của Form
+        e.preventDefault(); 
+
+        // 2. Gom dữ liệu từ các ô nhập liệu
+        const nameValue = document.getElementById('name').value;
+        const emailValue = document.getElementById('email').value;
+        const passwordValue = document.getElementById('password').value;
+
+        try {
+            // 3. Gọi Fetch API để bắn dữ liệu vào Backend
+            const response = await fetch('http://localhost:8000/api/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: nameValue,
+                    email: emailValue,
+                    password: passwordValue
+                })
+            });
+
+            // 4. Bắt kết quả trả về
+            const result = await response.json();
+
+            // 5. Phân tích kết quả
+            if (result.status === true) {
+                alert('Tuyệt vời! Đăng ký thành công qua API nhé Leader!');
+                
+                // Lưu Token vào LocalStorage để đánh dấu là đã đăng nhập
+                localStorage.setItem('auth_token', result.token);
+                
+                // Đá người dùng về trang chủ
+                window.location.href = '/'; 
+            } else {
+                // Báo lỗi nếu trùng email hoặc mật khẩu quá ngắn
+                alert('Đăng ký thất bại: ' + (result.message || 'Dữ liệu không hợp lệ'));
+                console.log(result.errors); // In lỗi chi tiết ra F12 để Leader dễ check
+            }
+
+        } catch (error) {
+            console.error('Lỗi kết nối API:', error);
+            alert('Máy chủ Backend đang ngủ hoặc bị lỗi kết nối!');
+        }
+    });
+</script>

@@ -2,7 +2,7 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form id="loginForm">
         @csrf
 
         <!-- Email Address -->
@@ -45,3 +45,49 @@
         </div>
     </form>
 </x-guest-layout>
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        // 1. Chặn trình duyệt tự động load lại trang
+        e.preventDefault(); 
+
+        // 2. Lấy dữ liệu từ các ô nhập liệu
+        const emailValue = document.getElementById('email').value;
+        const passwordValue = document.getElementById('password').value;
+
+        try {
+            // 3. Gọi Fetch API để bắn dữ liệu vào Backend
+            const response = await fetch('http://localhost:8000/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    email: emailValue,
+                    password: passwordValue
+                })
+            });
+
+            // 4. Bắt kết quả trả về
+            const result = await response.json();
+
+            // 5. Xử lý kết quả
+            if (result.status === true) {
+                alert('Đăng nhập API thành công mỹ mãn Leader ơi!');
+                
+                // Lưu Token vào LocalStorage
+                localStorage.setItem('auth_token', result.token);
+                
+                // Đá người dùng về trang chủ
+                window.location.href = '/'; 
+            } else {
+                // Báo lỗi nếu sai email hoặc mật khẩu
+                alert('Đăng nhập thất bại: ' + result.message);
+            }
+
+        } catch (error) {
+            console.error('Lỗi kết nối API:', error);
+            alert('Máy chủ Backend đang ngủ hoặc bị lỗi kết nối!');
+        }
+    });
+</script>
