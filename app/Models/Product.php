@@ -138,4 +138,10 @@ class Product extends Model
     {
         return $this->orderItems()->count() > 100;
     }
+    public function getImageUrlAttribute()
+{
+    // Ưu tiên lấy ảnh thumbnail, nếu không có thì lấy ảnh đầu tiên
+    $image = $this->thumbnail ?? $this->images->first();
+    return $image ? asset('storage/' . $image->image_url) : asset('images/default-product.png');
+}
 }
