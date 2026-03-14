@@ -15,11 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+    
+    // 1. Tạo 10 tài khoản sinh viên giả
+    \App\Models\User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+    // 2. Tạo 5 danh mục và 50 bài đăng đồ cũ 
+    // (Bỏ dấu // ở đầu 2 dòng dưới nếu project của ông đã được code sẵn file Factory cho tụi nó)
+    // \App\Models\Category::factory(5)->create();
+    // \App\Models\Product::factory(50)->create();
+
     }
 }
