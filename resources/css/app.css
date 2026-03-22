@@ -1,3 +1,29 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    --yale-blue: #003566;
+    --carolina-blue: #4895ef;
+    --jonquil: #ffc300;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+/* Đảm bảo chiều cao tối đa cho bố cục */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.auth-container {
+    height: 100vh !important;
+    overflow: hidden;
+}
+
+/* Khắc phục lỗi hiển thị Input của Tailwind đè Bootstrap */
+input {
+    color: inherit !important;
+}
