@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use HasFactory;
-
+    protected $guarded = [];
     protected $fillable = [
         'seller_id',
         'category_id',
@@ -77,14 +77,6 @@ class Product extends Model
     }
 
     /**
-     * Get reviews for this product (if you have reviews table)
-     */
-    //public function reviews()
-    //{
-    //    return $this->hasMany(Review::class);
-    //}
-
-    /**
      * Scope: Active products only
      */
     public function scopeActive($query)
@@ -138,10 +130,14 @@ class Product extends Model
     {
         return $this->orderItems()->count() > 100;
     }
+
+    /**
+     * Lấy đường dẫn ảnh sản phẩm hiển thị ra giao diện
+     */
     public function getImageUrlAttribute()
-{
-    // Ưu tiên lấy ảnh thumbnail, nếu không có thì lấy ảnh đầu tiên
-    $image = $this->thumbnail ?? $this->images->first();
-    return $image ? asset('storage/' . $image->image_url) : asset('images/default-product.png');
-}
+    {
+        // Ưu tiên lấy ảnh thumbnail, nếu không có thì lấy ảnh đầu tiên
+        $image = $this->thumbnail ?? $this->images->first();
+        return $image ? asset('storage/' . $image->image_url) : asset('images/default-product.png');
+    }
 }

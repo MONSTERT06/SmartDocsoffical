@@ -94,3 +94,19 @@ Route::get('/profile/edit', function() {
 
 Route::view('/login', 'auth.login')->name('login');
 Route::view('/register', 'auth.register')->name('register');
+
+// --- KHU VỰC CẦN BẢO VỆ NGHIÊM NGẶT ---
+
+// 1. Cửa dành riêng cho Admin (Phải đăng nhập VÀ có quyền admin)
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/admin/dashboard', function () {
+        return "Chào mừng sếp Admin! Khu vực này an toàn tuyệt đối.";
+    });
+});
+
+// 2. Cửa dành riêng cho Seller (Phải đăng nhập VÀ có quyền seller)
+Route::middleware(['auth', 'role:seller'])->group(function () {
+    Route::get('/seller/dashboard', function () {
+        return "Khu vực quản lý cửa hàng của Seller!";
+    });
+});
