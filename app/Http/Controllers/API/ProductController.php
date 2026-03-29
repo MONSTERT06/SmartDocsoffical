@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -14,25 +16,30 @@ class ProductController extends Controller
     // =======================================================
     public function index(Request $request)
     {
-        // 1. Lấy sản phẩm đang "active" (dùng scopeActive trong Model của bạn), kèm danh mục và ảnh
-        $query = Product::with(['category', 'images'])->active();
+        // 1. Chỉ lấy seller (User). KHÔNG lấy 'category' và 'images' vì chúng là cột thường, lấy sẽ lỗi.
+        $query = Product::with(['seller'])->active();
 
-        // 2. TÌM KIẾM THEO TÊN (VD: Gõ "chuột", "bàn phím")
-        if ($request->has('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%');
+        // 2. TÌM KIẾM THEO TÊN HOẶC MÔ TẢ
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%")
+                  ->orWhere('category', 'like', "%{$search}%");
+            });
         }
 
         // 3. BỘ LỌC THEO GIÁ
-        if ($request->has('min_price')) {
+        if ($request->filled('min_price')) {
             $query->where('price', '>=', $request->min_price);
         }
-        if ($request->has('max_price')) {
+        if ($request->filled('max_price')) {
             $query->where('price', '<=', $request->max_price);
         }
 
-        // 4. BỘ LỌC THEO ĐỘ MỚI (Dựa vào cột condition_percent của bạn)
-        if ($request->has('min_condition')) {
-            $query->where('condition_percent', '>=', $request->min_condition);
+        // 4. BỘ LỌC THEO DANH MỤC (Nếu lọc chính xác từ sidebar)
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
         }
 
         // 5. SẮP XẾP
@@ -48,70 +55,74 @@ class ProductController extends Controller
         // 6. PHÂN TRANG (12 món/trang)
         $products = $query->paginate(12);
 
-        // 7. Gắn thêm link ảnh và các thuộc tính bạn đã định nghĩa trong Model
+        // 7. Gắn thêm các Accessor từ Model (image_url lấy từ mảng JSON)
         $products->getCollection()->transform(function ($product) {
-            $product->append('image_url');
-            $product->append('discount_percent');
-            $product->append('is_new');
+            $product->append(['image_url', 'discount_percent', 'is_new']);
             return $product;
         });
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Lấy danh sách sản phẩm thành công',
-            'data' => $products
-        ], 200);
+       // Nếu là yêu cầu lấy dữ liệu thô (API/Mobile)
+if ($request->wantsJson()) {
+    return response()->json(['status' => true, 'data' => $products]);
+}
+
+// Nếu là người dùng vào bằng trình duyệt (Web) -> Hiện giao diện xanh mượt
+return view('products.index', compact('products'));
     }
 
     // =======================================================
-    // TASK 1: API ĐĂNG BÁN SẢN PHẨM (Mới tạo khung cơ bản)
-    // =======================================================
-    // =======================================================
-    // TASK 1: API ĐĂNG BÁN SẢN PHẨM (Upload nhiều ảnh)
+    // TASK 1: API ĐĂNG BÁN SẢN PHẨM (Upload nhiều ảnh & Lưu JSON)
     // =======================================================
     public function store(Request $request)
     {
-        // 1. Kiểm tra dữ liệu (Bắt buộc phải có mảng ảnh đi kèm)
+        // 1. VALIDATE: Kiểm tra dữ liệu đầu vào khắt khe
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|min:5|max:255',
             'price' => 'required|numeric|min:0',
-            'category_id' => 'required|exists:categories,id', 
-            'condition_percent' => 'required|integer|min:1|max:100',
-            'description' => 'nullable|string',
-            'images' => 'required|array', // Phải là một mảng chứa file
-            'images.*' => 'image|mimes:jpeg,png,jpg|max:2048' // Tối đa 2MB/ảnh
+            'category_id' => 'required',
+            'images' => 'required|array|min:1',
+            'images.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120', // Mỗi ảnh tối đa 5MB
         ]);
 
-        // 2. Lưu thông tin cơ bản của sản phẩm vào DB trước
-        $product = Product::create([
-            'seller_id' => Auth::id(),
-            'category_id' => $request->category_id,
-            'name' => $request->name,
-            'description' => $request->description,
-            'price' => $request->price,
-            'condition_percent' => $request->condition_percent,
-            'status' => 'active'
-        ]);
+        // Sử dụng Transaction để đảm bảo dữ liệu luôn toàn vẹn
+        DB::beginTransaction();
 
-        // 3. Xử lý lô hàng file ảnh
-        if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $index => $image) {
-                // Lưu ảnh vào ổ cứng máy chủ (thư mục storage/app/public/products)
-                $path = $image->store('products', 'public');
-
-                // Ghi đường dẫn vào bảng product_images
-                \App\Models\ProductImage::create([
-                    'product_id' => $product->id,
-                    'image_url' => $path,
-                    'is_thumbnail' => $index === 0 ? 1 : 0 // Mặc định ảnh đầu tiên sẽ làm ảnh đại diện (thumbnail)
-                ]);
+        $imagePaths = [];
+        try {
+            if ($request->hasFile('images')) {
+                foreach ($request->file('images') as $image) {
+                    // Lưu vào storage/app/public/products và lấy path
+                    $path = $image->store('products', 'public');
+                    $imagePaths[] = $path;
+                }
             }
-        }
 
-        return response()->json([
-            'status' => true,
-            'message' => 'Đăng bán sản phẩm kèm ảnh thành công!',
-            'data' => $product->load('images') // Trả về thông tin món đồ kèm theo danh sách ảnh vừa up
-        ], 201);
+            // 2. TẠO SẢN PHẨM
+            Product::create([
+                'user_id'     => Auth::id() ?? 1, // Luôn ưu tiên user đang login
+                'name'        => $request->name,
+                'description' => $request->description,
+                'price'       => $request->price,
+                'original_price' => $request->original_price,
+                'category'       => $request->category_id,
+                'condition'   => $request->condition ?? 'new',
+                'images'      => $imagePaths, // Tự động cast sang JSON nhờ Model
+                'status'      => 'available'
+            ]);
+
+            DB::commit(); // Mọi thứ OK thì mới lưu vào DB
+            
+            return redirect()->route('home')->with('success', 'Đăng tài liệu thành công!');
+
+        } catch (\Exception $e) {
+            DB::rollBack(); // Lỗi thì hủy bỏ hết
+            
+            // Xóa ảnh đã lỡ upload để tránh rác server
+            foreach ($imagePaths as $path) {
+                Storage::disk('public')->delete($path);
+            }
+
+            return back()->withErrors(['error' => 'Lỗi hệ thống: ' . $e->getMessage()])->withInput();
+        }
     }
 }

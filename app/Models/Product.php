@@ -8,136 +8,73 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use HasFactory;
+
+    // Cho phép lưu nhanh tất cả các trường
     protected $guarded = [];
-    protected $fillable = [
-        'seller_id',
-        'category_id',
-        'name',
-        'description',
-        'price',
-        'original_price',
-        'condition_percent',
-        'status',
-    ];
 
     protected $casts = [
+        'images' => 'array',      // QUAN TRỌNG: Để Laravel tự biến JSON thành Mảng khi dùng
         'price' => 'decimal:0',
-        'original_price' => 'decimal:0',
-        'condition_percent' => 'integer',
+      'original_price' => 'decimal:0',
     ];
 
     /**
-     * Get the seller (user) who owns this product
+     * Kết nối với người dùng (Dùng user_id thay cho seller_id cũ)
      */
     public function seller()
     {
-        return $this->belongsTo(User::class, 'seller_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     /**
-     * Get the category of this product
+     * Vì bạn ông dùng cột 'category' dạng chuỗi trực tiếp trong bảng products,
+     * nên quan hệ này sẽ nối dựa trên Tên danh mục thay vì ID.
      */
-    public function category()
+    public function category_relation()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'category', 'name');
     }
 
     /**
-     * Get all images for this product
-     */
-    public function images()
-    {
-        return $this->hasMany(ProductImage::class);
-    }
-
-    /**
-     * Get the thumbnail image
-     */
-    public function thumbnail()
-    {
-        return $this->hasOne(ProductImage::class)->where('is_thumbnail', 1);
-    }
-
-    /**
-     * Get all order items (for counting orders)
-     */
-    public function orderItems()
-    {
-        return $this->hasMany(OrderItem::class);
-    }
-
-    /**
-     * Get all orders through order_items
-     */
-    public function orders()
-    {
-        return $this->belongsToMany(Order::class, 'order_items')
-            ->withPivot('quantity', 'price')
-            ->withTimestamps();
-    }
-
-    /**
-     * Scope: Active products only
-     */
-    public function scopeActive($query)
-    {
-        return $query->where('status', 'active');
-    }
-
-    /**
-     * Scope: Digital products
-     */
-    public function scopeDigital($query)
-    {
-        return $query->whereHas('category', function($q) {
-            $q->where('slug', 'digital');
-        });
-    }
-
-    /**
-     * Scope: Physical products
-     */
-    public function scopePhysical($query)
-    {
-        return $query->whereHas('category', function($q) {
-            $q->where('slug', 'physical');
-        });
-    }
-
-    /**
-     * Get discount percentage
-     */
-    public function getDiscountPercentAttribute()
-    {
-        if ($this->original_price && $this->original_price > $this->price) {
-            return round((($this->original_price - $this->price) / $this->original_price) * 100);
-        }
-        return 0;
-    }
-
-    /**
-     * Check if product is new (within 7 days)
-     */
-    public function getIsNewAttribute()
-    {
-        return $this->created_at->diffInDays(now()) <= 7;
-    }
-
-    /**
-     * Check if product is hot (many orders)
-     */
-    public function getIsHotAttribute()
-    {
-        return $this->orderItems()->count() > 100;
-    }
-
-    /**
-     * Lấy đường dẫn ảnh sản phẩm hiển thị ra giao diện
+     * Hàm lấy ảnh đại diện: Lấy cái ảnh đầu tiên trong mảng JSON
      */
     public function getImageUrlAttribute()
     {
-        // Ưu tiên lấy ảnh thumbnail, nếu không có thì lấy ảnh đầu tiên
-        $image = $this->thumbnail ?? $this->images->first();
-        return $image ? asset('storage/' . $image->image_url) : asset('images/default-product.png');
+        if ($this->images && is_array($this->images) && count($this->images) > 0) {
+            return asset('storage/' . $this->images[0]);
+        }
+        return asset('images/default-product.png');
+    }
+    /**
+     * Định dạng giá bán: 50.000 VNĐ
+     */
+    public function getFormattedPriceAttribute() 
+    {
+        return number_format($this->price, 0, ',', '.') . ' VNĐ';
+    }
+
+    /**
+     * Định dạng giá gốc để gạch đi (nếu có)
+     */
+    public function getFormattedOriginalPriceAttribute() 
+    {
+        return $this->original_price ? number_format($this->original_price, 0, ',', '.') . ' VNĐ' : null;
+    }
+
+    /**
+     * Logic đếm đơn hàng (giữ lại nếu cần)
+     */
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class, 'order_items');
+    }
+
+    /**
+     * Scope lấy sản phẩm đang sẵn hàng
+     */
+    public function scopeActive($query)
+    {
+        // migration mới dùng 'available' thay cho 'active'
+        return $query->where('status', 'available');
     }
 }

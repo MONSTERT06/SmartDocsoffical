@@ -7,14 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Category extends Model
 {
-    /**
-     * Tên bảng trong database
-     */
     protected $table = 'categories';
 
-    /**
-     * Các cột được phép mass assignment
-     */
     protected $fillable = [
         'name',
         'slug',
@@ -22,22 +16,20 @@ class Category extends Model
     ];
 
     /**
-     * Relationship: Category có nhiều Product
-     * 
-     * @return HasMany
+     * Sửa lại quan hệ: Nối bảng qua cột 'category' (chữ) thay vì 'category_id' (số)
      */
     public function products(): HasMany
     {
-        return $this->hasMany(Product::class);
+        // 'category' là cột ở bảng products
+        // 'name' là cột ở bảng categories
+        return $this->hasMany(Product::class, 'category', 'name');
     }
 
     /**
-     * Đếm số lượng sản phẩm active trong category
-     * 
-     * @return int
+     * Đếm số lượng sản phẩm đang sẵn hàng (available)
      */
     public function getActiveProductsCountAttribute(): int
     {
-        return $this->products()->where('status', 'active')->count();
+        return $this->products()->where('status', 'available')->count();
     }
 }

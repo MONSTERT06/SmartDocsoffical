@@ -1,33 +1,32 @@
 {{-- resources/views/components/product-card.blade.php --}}
-{{-- GIỮ NGUYÊN 100% STYLING TỪ SOURCE CODE GỐC --}}
-{{-- Nhận props: $product --}}
-
 @props(['product'])
 
 <div class="col-lg-3 col-md-4 col-sm-6">
     <div class="doc-card">
-        <!-- Card Image -->
         <div class="doc-card-image">
-            @if($product->images->isNotEmpty())
+            {{-- Kiểm tra mảng images JSON có dữ liệu không --}}
+            @if(!empty($product->images) && count($product->images) > 0)
                 <span class="badge-type">
-                    {{ $product->category->slug === 'digital' ? 'PDF' : 'Sách Giấy' }}
+                    {{-- Vì category giờ là chuỗi (string), mình check trực tiếp --}}
+                    {{ Str::contains(strtolower($product->category), 'digital') ? 'PDF' : 'Tài liệu' }}
                 </span>
                 
-                @if($product->created_at->diffInDays(now()) < 7)
+                @if($product->created_at && $product->created_at->diffInDays(now()) < 7)
                     <span class="badge-hot">MỚI</span>
-                @elseif($product->orders_count > 100)
+                @elseif(($product->orders_count ?? 0) > 100)
                     <span class="badge-hot">HOT</span>
                 @endif
                 
-                <img src="{{ asset('storage/' . $product->images->where('is_thumbnail', 1)->first()->image_url) }}" 
+                {{-- Dùng hàm image_url mình đã viết trong Model Product --}}
+                <img src="{{ $product->image_url }}" 
                      alt="{{ $product->name }}" 
                      onerror="this.src='https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80'">
             @else
+                {{-- Ảnh mặc định nếu không có ảnh --}}
                 <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=400&q=80" 
                      alt="{{ $product->name }}">
             @endif
             
-            <!-- Hover Overlay -->
             <div class="card-overlay">
                 <a href="{{ route('products.show', $product->id) }}" class="btn btn-light rounded-pill">
                     <i class="fa-solid fa-eye me-2"></i>Xem chi tiết
@@ -35,7 +34,6 @@
             </div>
         </div>
         
-        <!-- Card Body -->
         <div class="doc-card-body">
             <h6 class="doc-title">
                 <a href="{{ route('products.show', $product->id) }}">
@@ -45,7 +43,8 @@
             
             <p class="doc-author">
                 <i class="fa-solid fa-user-circle"></i> 
-                {{ Str::limit($product->seller->name, 20) }}
+                {{-- Dùng seller->name (quan hệ user_id) --}}
+                {{ Str::limit($product->seller->name ?? 'Người dùng', 20) }}
             </p>
             
             <div class="doc-stats">
